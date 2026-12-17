@@ -4,6 +4,11 @@
 |---|---|---|
 | `Unsupported class file major version 65` / `release version 21 not supported` | Gradle/Maven running on older JDK than toolchain | Install matching JDK or configure toolchain + `foojay-resolver-convention` plugin in settings.gradle.kts |
 | `Could not find io.papermc.paper:paper-api` | Missing Paper repo, or the version format belongs to the wrong era | Add `https://repo.papermc.io/repository/maven-public/`. Use `26.x.build.<N>-stable` / `26.x.build.+` for 26.x and `<mc>-R0.1-SNAPSHOT` for ≤1.21.11 |
+| `Could not find io.papermc.paper:paper-api:1.16.5-R0.1-SNAPSHOT` (or any version up to 1.16.5) | The group id changed at 1.17 | `com.destroystokyo.paper:paper-api:<mc>-R0.1-SNAPSHOT` |
+| `Could not find net.md-5:bungeecord-chat` with an old `spigot-api` | Transitive dependency lives in another repo | Add `https://oss.sonatype.org/content/repositories/snapshots/` |
+| `records are not supported in -source 8`, `cannot find symbol ... List.of`, `var` not recognised | Modern Java in a project that targets Java 8 (Minecraft 1.12 to 1.16.5) | Rewrite in Java 8; do not raise the target unless every supported server runs newer Java |
+| `No matching toolchains found for ... languageVersion=8` | No JDK 8 installed | Add `foojay-resolver-convention` in settings, or install JDK 8 |
+| ForgeGradle 2.3 (Forge 1.12.2) fails on a current Gradle | It only runs on very old Gradle | Use current community tooling for 1.12.2 (look up RetroFuturaGradle) |
 | `Could not find org.spigotmc:spigot` (not `-api`) | NMS jar is not on any public repo | Run BuildTools with `--remapped` and use `mavenLocal()`, or switch to paperweight-userdev |
 | `cannot find symbol` on Paper-only class while depending on spigot-api | Wrong API artifact | Depend on paper-api |
 | Plugin jar is 10+ MB | Platform API or Kotlin stdlib shaded | Use `compileOnly`; for Kotlin use `libraries:` or a Kotlin loader plugin |

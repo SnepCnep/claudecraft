@@ -13,6 +13,8 @@ Load `mc-platforms` and read the sections for BOTH the source and target platfor
 
 If the port crosses from 1.21.x to 26.x on the same platform, that is a version port: use `mc-versioning` → `references/port-to-26.md`. Platform ports on 26.x must use Java 25 and Mojang names throughout.
 
+Legacy sources (1.12 to 1.20.4): read `mc-platforms/references/legacy.md` for both ends. A Forge 1.12.2 mod shares almost no code with Forge 1.16+, NeoForge or Fabric, so treat that as a rewrite and say so before starting. Keep a legacy target on its own Java level; do not raise it as part of a platform port unless the user asks.
+
 ## 1. Assess (cheap)
 
 Have `mc-scout` inventory the source: entry point, commands, listeners/events, schedulers, storage, config, permissions, integrations, NMS/mixins. Classify each piece:

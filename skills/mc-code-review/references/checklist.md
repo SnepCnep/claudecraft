@@ -27,6 +27,15 @@
 - [ ] `teleportAsync` used; global state protected (concurrent collections / atomics).
 - [ ] `folia-supported: true` only if all of the above hold.
 
+## Legacy targets and version ranges (anything below 1.20.5)
+
+- [ ] Compiled against the oldest supported version; nothing newer is used without a feature check, and the code that touches the newer class sits in its own class (PDC 1.14, `BlockData` 1.13, Adventure on Paper 1.16.5, Paper Brigadier API 1.20.6).
+- [ ] Java level fits the oldest server: Java 8 for 1.12 to 1.16.5, so no records, `var`, `List.of`, switch expressions or text blocks.
+- [ ] `api-version` only when compiled against 1.13+. Materials, sounds and particles that were renamed are looked up by name or through XSeries, not hard-coded for one side of the Flattening.
+- [ ] Paper artifact group is `com.destroystokyo.paper` up to 1.16.5.
+- [ ] Shaded libraries still support that Java version.
+- [ ] Versioned NMS (`v1_12_R1`) is isolated per version and has a fallback or a clear error on other versions.
+
 ## Velocity / BungeeCord
 
 - [ ] Shared state accessed from event handlers is thread-safe (`ConcurrentHashMap`, atomics).

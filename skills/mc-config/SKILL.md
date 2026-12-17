@@ -12,7 +12,7 @@ Load `mc-platforms` first. Keep the config library the project already uses.
 
 - **Library**: Bukkit `FileConfiguration` is fine for small plugins. For typed, commented, multi-platform config use Configurate (provided on Paper and Velocity) or BoostedYAML. Fabric/NeoForge: the loader's config system or a JSON/TOML library. Verify versions.
 - **Shape**: group by feature, kebab-case keys, a comment above every option with its unit and range, durations as readable strings (`30s`, `5m`), materials and sounds by key.
-- **Typed access**: load once into an immutable settings object (a record). Features read that object, never `getConfig().getString(...)` scattered around.
+- **Typed access**: load once into an immutable settings object (a record; a final class on Java 8 targets). Features read that object, never `getConfig().getString(...)` scattered around.
 - **Validation at load**: check ranges, enum names, materials and regexes. On a bad value, log one clear line (`config.yml: shop.max-price must be ≥ 0, got -5; using 100`) and fall back to the default. Never crash on a typo.
 - **Reload**: `/plugin reload` builds a new settings object and swaps it atomically. Re-register what depends on it (tasks, recipes). Say what needs a restart.
 - **Migration**: a `config-version` key. On an older version, back up the file and apply ordered steps that add new keys while keeping user values and comments. Never call `saveConfig()` on a user's file just to add defaults: on Spigot that drops comments.
@@ -21,7 +21,8 @@ Load `mc-platforms` first. Keep the config library the project already uses.
 ## 2. Messages
 
 - `messages.yml` (or `lang/en.yml`), every player-facing string in it. Code holds keys only.
-- **MiniMessage** on Paper, Velocity and Minestom: `<green>Home <name> set.`, with placeholders via `Placeholder.unparsed("name", value)`. Player-supplied values always go through `unparsed` or are escaped, or players inject tags.
+- Spigot, and Paper below 1.16.5: `&` colour codes through `ChatColor.translateAlternateColorCodes('&', text)` and `String.replace` placeholders. Adventure is not built in there.
+- **MiniMessage** on modern Paper, Velocity and Minestom: `<green>Home <name> set.`, with placeholders via `Placeholder.unparsed("name", value)`. Player-supplied values always go through `unparsed` or are escaped, or players inject tags.
 - A prefix as a shared placeholder. An empty message means "send nothing".
 - Parse templates once at load and cache them.
 - PlaceholderAPI / MiniPlaceholders support through `mc-integrations`.

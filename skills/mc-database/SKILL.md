@@ -24,7 +24,7 @@ Offer SQLite + MySQL behind one interface when the plugin is public: `storage.ty
 ## 2. Architecture
 
 - `Storage` interface returning `CompletableFuture`s, with one implementation per backend. Features never touch JDBC directly.
-- **HikariCP** pool. Shade and relocate it, or use `libraries:` on Paper. SQLite: pool size 1 and WAL mode. MySQL: small pool (about 10), `maxLifetime` below the server's `wait_timeout`.
+- **HikariCP** pool. Shade and relocate it, or use `libraries:` on Paper (1.17+). Java 8 targets need the 4.x line; 5 and newer require Java 11. SQLite: pool size 1 and WAL mode. MySQL: small pool (about 10), `maxLifetime` below the server's `wait_timeout`.
 - A dedicated executor for database work, shut down in `onDisable` after flushing.
 - `PreparedStatement` only, try-with-resources everywhere, batch writes.
 - SQLite ships with Bukkit/Paper. The MySQL driver usually does too, but verify for the target version. Never assume it on Velocity, Fabric or Minestom: bundle it there.

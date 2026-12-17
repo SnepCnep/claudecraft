@@ -14,6 +14,7 @@ Data formats change in almost every Minecraft release. **Look up the exact forma
 - Layout: `pack.mcmeta` + `data/<namespace>/…` (datapack) or `assets/<namespace>/…` (resource pack). Use the plugin's own lowercase namespace, never `minecraft`, unless overriding vanilla on purpose.
 - `pack.mcmeta`: the pack format number is version-specific, and its declaration changed over time (`pack_format`, later `supported_formats`, later `min_format`/`max_format`). Look up the current scheme and number.
 - Folder names became singular in 1.21 (`function`, `recipe`, `loot_table`, `advancement`, `tags/item`). Older versions use plurals. Match the target version.
+- Datapacks exist from 1.13. On 1.12 there are only advancements, functions, loot tables and recipes inside the world's `data` folder, in older formats.
 - Reference vanilla files: extract them from the server jar or use the official generated-data reports to copy the exact current shape.
 
 ## 2. Datapack or code?

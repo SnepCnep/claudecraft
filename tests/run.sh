@@ -65,6 +65,71 @@ expect "fabric26: new loom id"  MB003 "$out"
 expect "fabric26: no mappings"  MB004 "$out"
 expect "fabric26: no mod* cfg"  MB005 "$out"
 
+# --- Legacy Spigot 1.12.2 (Java 8): legacy code is fine there, modern code is the mistake
+mkdir -p "$T/old/src/main/java/x" "$T/old/src/main/resources"
+cat > "$T/old/build.gradle.kts" <<'G'
+plugins { java }
+dependencies { compileOnly("org.spigotmc:spigot-api:1.12.2-R0.1-SNAPSHOT") }
+java { toolchain.languageVersion.set(JavaLanguageVersion.of(8)) }
+G
+printf 'name: X\nversion: ${version}\nmain: x.X\n' > "$T/old/src/main/resources/plugin.yml"
+cat > "$T/old/src/main/java/x/Old.java" <<'J'
+class Old { void a(Player p){ p.sendMessage(ChatColor.GREEN + "hi"); p.setMetadata("k", null);
+  new BukkitRunnable(){ public void run(){} }; } void b(PlayerLoginEvent e){} }
+J
+cat > "$T/old/src/main/java/x/New.java" <<'J'
+import net.kyori.adventure.text.Component;
+import org.bukkit.block.data.BlockData;
+class New { record Home(String name) {}
+  void a(){ var x = java.util.List.of(1); PersistentDataContainer c = null; } }
+J
+echo 'class K { fun a() { var x = 1 } }' > "$T/old/src/main/java/x/K.kt"
+out="$(cd "$T/old" && lint .)"
+expect "1.12: detected as legacy"       "mc=1.12.2" "$out"
+reject "1.12: ChatColor is fine"        MC003 "$out"
+reject "1.12: Metadata API is fine"     MC011 "$out"
+reject "1.12: PlayerLoginEvent is fine" MC012 "$out"
+reject "1.12: no api-version needed"    MD004 "$out"
+reject "1.12: Java 8 toolchain is fine" MB012 "$out"
+expect "1.12: Java 9+ features"         "New.java:3 \[MC020\]" "$out"
+expect "1.12: var and List.of"          "New.java:4 \[MC020\]" "$out"
+expect "1.12: PDC needs 1.14"           MC021 "$out"
+expect "1.12: Adventure not built in"   MC022 "$out"
+expect "1.12: BlockData needs 1.13"     MC023 "$out"
+reject "1.12: Kotlin var is fine"       "K.kt" "$out"
+
+# --- Legacy Paper 1.16.5 with the modern group id and a Java 17 toolchain
+mkdir -p "$T/p116/src/main/resources"
+printf 'plugins { java }\ndependencies { compileOnly("io.papermc.paper:paper-api:1.16.5-R0.1-SNAPSHOT") }\njava { toolchain.languageVersion.set(JavaLanguageVersion.of(17)) }\n' > "$T/p116/build.gradle.kts"
+printf 'name: X\nversion: ${version}\nmain: x.X\napi-version: "1.16"\n' > "$T/p116/src/main/resources/paper-plugin.yml"
+out="$(cd "$T/p116" && lint .)"
+expect "1.16: wrong paper-api group"    MB011 "$out"
+expect "1.16: Java 17 too new"          "build.gradle.kts:3 \[MB012\]" "$out"
+expect "1.16: paper-plugin.yml too new" MD006 "$out"
+echo 'tasks.withType<JavaCompile> { options.release.set(8) }' >> "$T/p116/build.gradle.kts"
+out="$(cd "$T/p116" && lint .)"
+reject "1.16: release 8 settles it"     MB012 "$out"
+
+# --- Paper 1.21.8 must keep the modern rules and get none of the legacy ones
+mkdir -p "$T/p121/src/main/java/x"
+printf 'plugins { java }\ndependencies { compileOnly("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT") }\njava { toolchain.languageVersion.set(JavaLanguageVersion.of(21)) }\n' > "$T/p121/build.gradle.kts"
+echo 'class M { void a(Player p){ var x = java.util.List.of(1); p.sendMessage(ChatColor.RED + "x"); p.setMetadata("k", null); } void b(PlayerLoginEvent e){} }' > "$T/p121/src/main/java/x/M.java"
+out="$(cd "$T/p121" && lint .)"
+expect "1.21: ChatColor flagged"        MC003 "$out"
+expect "1.21: Metadata API flagged"     MC011 "$out"
+expect "1.21: PlayerLoginEvent flagged" MC012 "$out"
+reject "1.21: var is fine on Java 21"   MC020 "$out"
+reject "1.21: Java 21 is right"         MB012 "$out"
+reject "1.21: group id is right"        MB011 "$out"
+
+# --- Forge 1.12.2 counts as a Minecraft project
+mkdir -p "$T/forge/src/main/java/x"
+printf 'apply plugin: "net.minecraftforge.gradle.forge"\nminecraft { version = "1.12.2-14.23.5.2847" }\nsourceCompatibility = targetCompatibility = "1.8"\n' > "$T/forge/build.gradle"
+echo 'class F { void a(){ try{}catch(Exception e){} } }' > "$T/forge/src/main/java/x/F.java"
+out="$(cd "$T/forge" && lint .)"
+expect "forge 1.12: platform and version" "platform=forge mc=1.12.2" "$out"
+expect "forge 1.12: empty catch"          MC001 "$out"
+
 # --- Hook mode
 set +e
 hook_json "$T/paper/src/main/java/x/X.java" | lint --hook 2>/dev/null; rc=$?
@@ -81,6 +146,10 @@ echo 'not json' | lint --hook 2>/dev/null; rc=$?
 mkdir -p "$T/with space/src"; cp "$T/paper/build.gradle.kts" "$T/with space/"; cp "$T/paper/src/main/java/x/X.java" "$T/with space/src/"
 hook_json "$T/with space/src/X.java" | lint --hook 2>/dev/null; rc=$?
 [ $rc -eq 2 ] && ok "hook: path with a space" || bad "hook: path with a space exit $rc"
+hook_json "$T/forge/src/main/java/x/F.java" | lint --hook 2>/dev/null; rc=$?
+[ $rc -eq 2 ] && ok "hook: works in a Forge 1.12.2 project" || bad "hook: forge exit $rc"
+hook_json "$T/old/src/main/java/x/Old.java" | lint --hook 2>/dev/null; rc=$?
+[ $rc -eq 0 ] && ok "hook: silent on correct 1.12 code" || bad "hook: 1.12 legacy code exit $rc"
 
 # The command from hooks/hooks.json itself, the way Claude Code runs it.
 cmd="$("$PY" -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["hooks"]["PostToolUse"][0]["hooks"][0]["command"])' "$ROOT/hooks/hooks.json")"

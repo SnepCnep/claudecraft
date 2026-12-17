@@ -31,7 +31,7 @@ Before hand-rolling a large menu system, mention mature libraries (verify they s
    - `InventoryDragEvent`: cancel if any raw slot is inside the top inventory.
    - `InventoryCloseEvent`: clean up; return input items exactly once.
 4. Item-input slots (sell or upgrade menus) are the dupe hotspot. Whitelist those slots explicitly, re-validate items server-side on confirm, and return them on close, quit and plugin disable.
-5. Build items once and cache templates. Mark buttons with PDC, not display names. Titles and lore are Adventure components.
+5. Build items once and cache templates. Mark buttons with PDC, not display names. Titles and lore are Adventure components. On legacy targets (PDC arrived in 1.14, Adventure in Paper 1.16.5) identify buttons by slot through the menu's own action map and use `ChatColor` strings.
 6. Pagination: content slots + previous/next buttons; clamp the page; refill the same inventory instead of opening a new one (avoids cursor resets and close events).
 7. Slow data: open the menu with a loading item, load async, fill on the main thread, and check that the menu is still open.
 8. Folia: open and modify the inventory on the player's entity scheduler.

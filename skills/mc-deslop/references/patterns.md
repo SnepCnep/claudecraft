@@ -74,6 +74,15 @@ AI models trained mostly on 1.x code produce these on 26.x projects:
 - Deprecated-for-good APIs in new code: Metadata API (`setMetadata`) → PDC; `PlayerLoginEvent` → `PlayerConnectionValidateLoginEvent`; `setCustomModelData(int)` → `setCustomModelDataComponent`; `GameRule.X` constants → `GameRules`.
 - Adventure 4-only calls on Adventure 5: `ClickEvent#value()` → `payload()`, `Style.of`, `MessageType`, `PlainComponentSerializer`.
 
+## 7c. Modern code on a legacy target (1.12 to 1.20.4)
+The reverse mistake: the project supports old versions and the AI wrote current Paper code.
+- Records, `var`, `List.of`, `Map.of`, switch expressions, text blocks, `instanceof` patterns in a Java 8 project (1.12 to 1.16.5) → plain Java 8.
+- `PersistentDataContainer` below 1.14, `BlockData`/`Tag` below 1.13, `Component`/MiniMessage on Spigot or on Paper below 1.16.5, `paper-plugin.yml` below 1.19.3, `LifecycleEvents.COMMANDS` below 1.20.6 → the legacy equivalent, or a feature check in a separate class.
+- `io.papermc.paper:paper-api:1.16.5-R0.1-SNAPSHOT` → `com.destroystokyo.paper` (the group changed at 1.17).
+- Java toolchain 17 or 21 for a 1.12 plugin → 8.
+- `api-version` added to a plugin compiled against 1.12 → remove it, or move to the 1.13 API and fix the materials.
+- "Modernising" `ChatColor`, `BukkitRunnable` or `plugin.yml` commands on a legacy target is a regression, not a cleanup.
+
 ## 8. Mock-only tests
 ```java
 when(repo.find(id)).thenReturn(home);

@@ -39,6 +39,8 @@ Rules:
 
 **Moving from 1.21.x to 26.x?** Follow `references/port-to-26.md`. It is a different era: Java 25, an unobfuscated game, new Paper version strings and a new Fabric Loom.
 
+**Updating a 1.12 plugin past the Flattening (1.13+), or supporting a range that starts at 1.12?** Read `mc-platforms/references/legacy.md`: Java per version, what exists since when, and the multi-version strategies.
+
 1. Look up the official changes for the target version (Paper/Spigot announcements, Fabric blog "Fabric for Minecraft 1.x", NeoForge blog/primers, Minestom releases) and summarize breaking changes that affect this codebase.
 2. Update API/loader/mappings/Java versions in the build, then `mc-build` and fix compile errors one by one.
 3. Search for removed/renamed things: Material/registry renames, ItemMeta → data components, event changes, NMS/mixin targets.

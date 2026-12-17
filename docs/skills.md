@@ -6,10 +6,10 @@ A skill is a set of instructions Claude loads when your request matches it. You 
 
 ### `mc-platforms`
 
-Core knowledge of every Minecraft server/mod platform (Paper, Spigot, Folia, Purpur, Velocity, BungeeCord, Fabric, Quilt, NeoForge, Forge, Minestom, Sponge) across the 1.x and year-based 26.x eras.
+Core knowledge of every Minecraft server/mod platform (Paper, Spigot, Folia, Purpur, Velocity, BungeeCord, Fabric, Quilt, NeoForge, Forge, Minestom, Sponge) from Minecraft 1.12 up to the year-based 26.x versions.
 
 - **In Dutch:** "welk platform moet ik gebruiken" · "hoe werkt dit in Paper" · "welke Java-versie heb ik nodig"
-- **Reference files:** [`platforms.md`](https://github.com/SnepCnep/claudecraft/blob/main/skills/mc-platforms/references/platforms.md)
+- **Reference files:** [`platforms.md`](https://github.com/SnepCnep/claudecraft/blob/main/skills/mc-platforms/references/platforms.md), [`legacy.md`](https://github.com/SnepCnep/claudecraft/blob/main/skills/mc-platforms/references/legacy.md)
 
 ### `mc-init`
 
@@ -22,7 +22,7 @@ Creates or refreshes a compact CLAUDE.md project memory for a Minecraft plugin/m
 
 ### `mc-new-project`
 
-Scaffolds a new Minecraft plugin or mod project from scratch for any platform (Paper, Spigot, Folia, Velocity, BungeeCord, Fabric, NeoForge, Forge, Minestom, Sponge, multi-loader).
+Scaffolds a new Minecraft plugin or mod project from scratch for any platform (Paper, Spigot, Folia, Velocity, BungeeCord, Fabric, NeoForge, Forge, Minestom, Sponge, multi-loader) and any Minecraft version from 1.12 to 26.x.
 
 - **Say:** "create a new Minecraft plugin" · "start a Paper plugin" · "set up a Fabric mod" · "new Velocity plugin"
 - **In Dutch:** "maak een nieuwe plugin" · "nieuwe Paper plugin" · "start een Fabric mod"

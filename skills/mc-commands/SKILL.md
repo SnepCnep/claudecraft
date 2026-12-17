@@ -14,7 +14,7 @@ Load `mc-platforms` first. Follow the command style the project already uses. Do
 | Platform | Default |
 |---|---|
 | Paper 1.21+/26.x | Brigadier via `LifecycleEvents.COMMANDS` (`Commands.literal(...)`). Required in `paper-plugin.yml` plugins |
-| Spigot-compatible | `plugin.yml` `commands:` + `CommandExecutor`/`TabCompleter` (not deprecated) |
+| Spigot-compatible, and every Bukkit/Paper target below 1.20.6 | `plugin.yml` `commands:` + `CommandExecutor`/`TabCompleter` (not deprecated). The Paper Brigadier API does not exist before 1.20.6 |
 | Velocity | `BrigadierCommand`, or `SimpleCommand` for simple cases |
 | Fabric | `CommandRegistrationCallback` |
 | NeoForge | `RegisterCommandsEvent` |

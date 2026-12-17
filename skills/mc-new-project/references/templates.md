@@ -1,6 +1,6 @@
 # Project templates
 
-Replace `<...>` values. Replace every `VERSION` with a looked-up current version. Templates default to the **26.x era** (Java 25). Era differences are noted inline. For a 1.21.x target, use Java 21 and the legacy notes.
+Replace `<...>` values. Replace every `VERSION` with a looked-up current version. Templates default to the **26.x era** (Java 25). Era differences are noted inline. For a 1.21.x target, use Java 21 and the legacy notes. For 1.12 to 1.20.4 use the "Legacy Spigot / Paper" template below.
 
 ---
 
@@ -87,6 +87,54 @@ getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
 ## Spigot (Maven)
 
 Use `org.spigotmc:spigot-api` with `<scope>provided</scope>`, repo `https://hub.spigotmc.org/nexus/content/repositories/snapshots/`, `maven-shade-plugin` with relocations, resource filtering for `${project.version}` in plugin.yml.
+
+## Legacy Spigot / Paper (1.12 to 1.16.5, Java 8)
+
+Compile against the OLDEST version the plugin supports. Read `mc-platforms/references/legacy.md` first.
+
+`settings.gradle.kts`
+```kotlin
+plugins { id("org.gradle.toolchains.foojay-resolver-convention") version "VERSION" }   // lets Gradle fetch JDK 8
+rootProject.name = "<name>"
+```
+
+`build.gradle.kts`
+```kotlin
+plugins { java }   // add a shadow plugin only when you shade a library, in a version that runs on your Gradle
+
+group = "<group>"
+version = "0.1.0"
+
+repositories {
+    mavenCentral()
+    maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
+    maven("https://oss.sonatype.org/content/repositories/snapshots/")   // bungeecord-chat, needed by old spigot-api
+}
+
+dependencies {
+    compileOnly("org.spigotmc:spigot-api:1.12.2-R0.1-SNAPSHOT")
+    // Paper-only plugin instead: "com.destroystokyo.paper:paper-api:<mc>-R0.1-SNAPSHOT" up to 1.16.5 (io.papermc.paper from 1.17)
+}
+
+java { toolchain.languageVersion.set(JavaLanguageVersion.of(8)) }   // 1.17: 16, 1.18 to 1.20.4: 17
+
+tasks.processResources {
+    val props = mapOf("version" to version)
+    inputs.properties(props)
+    filesMatching("plugin.yml") { expand(props) }
+}
+```
+
+`plugin.yml`
+```yaml
+name: <Name>
+version: '${version}'
+main: <group>.<Name>Plugin
+# api-version: leave it out when compiled against 1.12 (the server then maps legacy materials on 1.13+).
+# Compiled against 1.13 or newer: api-version: "1.13" (or the oldest version you support).
+```
+
+Code rules: Java 8 only (no records, `var`, `List.of`, switch expressions, text blocks). Messages with `ChatColor.translateAlternateColorCodes('&', text)`. Commands through `plugin.yml` `commands:` and `CommandExecutor`. No `paper-plugin.yml`, no PDC below 1.14, no `BlockData` below 1.13. Shaded libraries must still support Java 8.
 
 ## Velocity (4.x, Java 25)
 

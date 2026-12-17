@@ -29,7 +29,7 @@ Work through the checklist in `references/checklist.md`, in this order:
 3. **Resource & memory leaks** – maps keyed by `Player`/`Entity`/`World`, listeners/tasks not cancelled in `onDisable`, unclosed connections/streams, static caches.
 4. **Security** – SQL injection, permission checks missing on commands/GUI clicks, trusting client input (plugin messages, packets, inventory clicks), path traversal in file names, secrets in config committed to git, unsafe deserialization.
 5. **Performance** – see `mc-performance` for depth; flag obvious hot-path issues here.
-6. **Compatibility** – deprecated APIs, hard-coded MC version strings, NMS without version guards, missing `api-version`, Folia support claims that are false.
+6. **Compatibility** – API or Java features newer than the oldest supported version (see `mc-platforms/references/legacy.md`), deprecated APIs, hard-coded MC version strings, NMS without version guards, missing `api-version`, Folia support claims that are false.
 7. **Maintainability** – god classes, static abuse, duplicated logic, magic strings, missing config validation.
 
 ## Severity

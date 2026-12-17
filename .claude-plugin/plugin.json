@@ -1,7 +1,7 @@
 {
   "name": "claudecraft",
   "version": "0.4.0",
-  "description": "Helps Claude write, review and release Minecraft plugins, mods and datapacks for Paper, Spigot, Folia, Velocity, Fabric, NeoForge, Forge, Minestom and Sponge. Knows both Minecraft 1.21.x and 26.x, and lints the code it writes.",
+  "description": "Helps Claude write, review and release Minecraft plugins, mods and datapacks for Paper, Spigot, Folia, Velocity, Fabric, NeoForge, Forge, Minestom and Sponge. Knows Minecraft 1.12 up to 26.x, and lints the code it writes.",
   "author": {
     "name": "SnepCnep",
     "url": "https://github.com/SnepCnep"
@@ -21,6 +21,7 @@
     "gui",
     "java",
     "java-25",
+    "legacy",
     "lint",
     "minecraft",
     "minecraft-26",

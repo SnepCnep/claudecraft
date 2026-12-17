@@ -1,6 +1,6 @@
 # ClaudeCraft documentation
 
-ClaudeCraft is a Claude plugin for Minecraft plugin and mod developers. It supports Paper, Spigot, Folia, Velocity, BungeeCord, Fabric, NeoForge, Forge, Minestom and Sponge, on both Minecraft 1.21.x and 26.x.
+ClaudeCraft is a Claude plugin for Minecraft plugin and mod developers. It supports Paper, Spigot, Folia, Velocity, BungeeCord, Fabric, NeoForge, Forge, Minestom and Sponge, from Minecraft 1.12 up to 26.x.
 
 | Page | What you find there |
 |---|---|
@@ -12,6 +12,7 @@ ClaudeCraft is a Claude plugin for Minecraft plugin and mod developers. It suppo
 | [Automation](automation.md) | The lint hook, the dev-server monitor and the terse output style |
 | [Saving tokens](saving-tokens.md) | How ClaudeCraft keeps usage low, and what you can do yourself |
 | [Minecraft 26.x](minecraft-26.md) | What changed after 1.21 and how ClaudeCraft handles it |
+| [Legacy versions](legacy-versions.md) | Working on 1.12 to 1.20.4, or on a plugin that supports a range of versions |
 | [Workflows](workflows.md) | Step-by-step examples: new plugin, bug, lag, release |
 | [FAQ](faq.md) | Common questions and problems |
 

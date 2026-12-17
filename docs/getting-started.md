@@ -5,7 +5,7 @@
 - Claude Code, the Claude desktop app or claude.ai.
 - Python 3.8 or newer for the scripts and the lint hook. No extra packages. Without Python the skills still work and the hook stays quiet.
 - On Windows the lint hook runs through Git Bash, which comes with [Git for Windows](https://git-scm.com/download/win).
-- For building Minecraft projects: a JDK that matches your Minecraft version (25 for 26.x, 21 for 1.20.5 to 1.21.11).
+- For building Minecraft projects: a JDK that matches your Minecraft version (25 for 26.x, 21 for 1.20.5 to 1.21.11, 17 for 1.18 to 1.20.4, 8 for 1.12 to 1.16.5).
 
 ## Install
 

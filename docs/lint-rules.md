@@ -1,8 +1,8 @@
 # Lint rules
 
-`mc-lint` has 33 rules. This page is generated from `python3 scripts/mc-lint.py --list-rules`.
+`mc-lint` has 40 rules. This page is generated from `python3 scripts/mc-lint.py --list-rules`.
 
-Some rules apply only to certain platforms or to the 26.x era. The script decides that from your build files.
+Many rules only apply to certain platforms or Minecraft versions. The script works that out from your build files: which platform, which Minecraft version you compile against, and which Java version the build targets. A 1.12.2 plugin is not told to stop using `ChatColor`, and a 26.x plugin is not told that records are too new.
 
 ## Code rules (Java and Kotlin)
 
@@ -27,6 +27,12 @@ Some rules apply only to certain platforms or to the 26.x era. The script decide
 | `MC017` | Fabric API renamed/removed on 26.x: CreativeModeTabEvents / HudElementRegistry / BlockColorRegistry |
 | `MC018` | integer CustomModelData is deprecated; use setCustomModelDataComponent |
 | `MC019` | catch-all returning null hides failures; catch specific exceptions and log |
+| `MC020` | Java 9+ feature in a project that compiles for Java 8 (Minecraft 1.12 to 1.16.5): no records, var, List.of/Map.of or text blocks |
+| `MC021` | PersistentDataContainer exists from 1.14; this project compiles against an older API |
+| `MC022` | Adventure is not built into Spigot or into Paper below 1.16.5; use ChatColor, or add and shade adventure-platform-bukkit |
+| `MC023` | BlockData exists from 1.13 (the Flattening); this project compiles against an older API |
+
+`MC020` is for Java sources only.
 
 ## Build file rules
 
@@ -42,6 +48,8 @@ Some rules apply only to certain platforms or to the 26.x era. The script decide
 | `MB008` | reobf does not apply to 26.x; ship the plain jar |
 | `MB009` | velocity-api without annotationProcessor: @Plugin won't generate velocity-plugin.json (JDK 23+ needs it explicit) |
 | `MB010` | maven-shade-plugin < 3.6.1 cannot read Java 25 classes |
+| `MB011` | paper-api up to 1.16.5 is published as 'com.destroystokyo.paper:paper-api'; 'io.papermc.paper' starts at 1.17 |
+| `MB012` | Java target newer than the Java that servers for this Minecraft version run |
 
 ## Descriptor rules
 
@@ -49,8 +57,9 @@ Some rules apply only to certain platforms or to the 26.x era. The script decide
 |---|---|
 | `MD001` | top-level key is 'permissions:' (plural); 'permission:' is ignored |
 | `MD002` | depend on mod id 'fabric-api' (Fabric API no longer provides 'fabric') |
-| `MD004` | missing api-version |
+| `MD004` | missing api-version (not for projects that compile against 1.12 or older) |
 | `MD005` | version hard-coded in descriptor |
+| `MD006` | paper-plugin.yml on a Paper version older than 1.19.3 |
 
 ## Suppressing a finding
 

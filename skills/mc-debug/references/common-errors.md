@@ -6,6 +6,11 @@
 | `InvalidDescriptionException` / `plugin.yml` not found | Resources not packaged, wrong folder | `src/main/resources/plugin.yml` |
 | `Unsupported API version` | `api-version` higher than server | Lower api-version or update server |
 | `UnsupportedClassVersionError ... class file version 65.0` | Plugin compiled for newer Java than server runs | Run server on matching Java or lower toolchain target |
+| `UnsupportedClassVersionError` on a 1.12 to 1.16 server (it reads up to class file version 52.0 on Java 8) | Jar compiled for Java 11, 16, 17 or 21 | Compile for Java 8; see `mc-platforms/references/legacy.md` |
+| `NoClassDefFoundError: org/bukkit/persistence/PersistentDataContainer`, `net/kyori/adventure/text/Component`, `org/bukkit/block/data/BlockData` | API used that is newer than the server (PDC 1.14, Adventure on Paper 1.16.5, BlockData 1.13) | Use the legacy equivalent, or load that code only after a feature check |
+| `NoSuchFieldError: WOOL` / `SKULL_ITEM` / other material, or the warning `Legacy plugin X does not specify an api-version` | Plugin written for 1.12 materials running on 1.13+ (or the reverse) | Pick a side of the Flattening, or resolve materials by name / XSeries |
+| `NoSuchMethodError: Inventory.getTitle()` | Removed in 1.14; the title is on `InventoryView` | Identify menus by `InventoryHolder` |
+| `ClassNotFoundException: net.minecraft.server.v1_12_R1...` or `org.bukkit.craftbukkit.v1_..` | Versioned NMS used on another server version | Per-version adapter, or replace with API |
 | `IllegalStateException: Asynchronous <action>!` / `...called async` | Bukkit API from async thread | Schedule back to main thread |
 | `UnsupportedOperationException` from `getScheduler()` on Folia | Bukkit scheduler not supported | Use Folia schedulers |
 | `IllegalStateException: Thread failed main thread check` (Folia) | Touching entity/block from wrong region thread | Use entity/region scheduler |

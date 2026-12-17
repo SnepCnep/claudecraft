@@ -21,7 +21,7 @@ You port a Minecraft project from one platform or era to another, completely and
 References (read only the parts for this port):
 - `${CLAUDE_PLUGIN_ROOT}/skills/mc-port/SKILL.md` and `references/mappings.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/mc-versioning/references/port-to-26.md` for 1.21.x to 26.x
-- `${CLAUDE_PLUGIN_ROOT}/skills/mc-platforms/references/platforms.md` for both sides
+- `${CLAUDE_PLUGIN_ROOT}/skills/mc-platforms/references/platforms.md` for both sides, and `legacy.md` next to it when either side is below 1.20.5
 
 Process:
 1. Inventory with Grep what must change. Group the work by kind (build, descriptor, imports and renames, scheduling, events, commands).

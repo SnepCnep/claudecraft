@@ -1,6 +1,6 @@
 ---
 name: mc-new-project
-description: Scaffolds a new Minecraft plugin or mod project from scratch for any platform (Paper, Spigot, Folia, Velocity, BungeeCord, Fabric, NeoForge, Forge, Minestom, Sponge, multi-loader). Use when the user says "create a new Minecraft plugin", "start a Paper plugin", "set up a Fabric mod", "new Velocity plugin", "make a Minestom server", or "/mc-new-project".
+description: Scaffolds a new Minecraft plugin or mod project from scratch for any platform (Paper, Spigot, Folia, Velocity, BungeeCord, Fabric, NeoForge, Forge, Minestom, Sponge, multi-loader) and any Minecraft version from 1.12 to 26.x. Use when the user says "create a new Minecraft plugin", "start a Paper plugin", "set up a Fabric mod", "new Velocity plugin", "make a Minestom server", "give me a build file for a plugin for 1.12.2", or "/mc-new-project".
 when_to_use: 'Also Dutch requests, e.g. "maak een nieuwe plugin", "nieuwe Paper plugin", "start een Fabric mod", "nieuw Velocity project".'
 argument-hint: "[platform] [name] [mc-version]"
 ---
@@ -12,7 +12,7 @@ Load the `mc-platforms` skill first and read the matching section of its `refere
 ## 1. Gather requirements
 
 Ask only what is missing (one short question round):
-- Platform(s) and target Minecraft version(s).
+- Platform(s) and target Minecraft version(s). For a target below 1.20.5, or a range such as "1.12 to 1.21", read `mc-platforms/references/legacy.md` and use the legacy template: the oldest API, the Java level that goes with it, `plugin.yml` commands, no `paper-plugin.yml`.
 - Project name, group/package (e.g. `com.example.myplugin`), author.
 - Build tool: default Gradle Kotlin DSL; use Maven only if asked.
 - Features to stub: commands, listeners, config, database, permissions, messages/i18n, GUI, metrics (bStats), update checker.

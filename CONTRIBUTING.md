@@ -27,7 +27,7 @@ When a user reports wrong advice, add an eval case for it if you can.
 
 Rules live in `scripts/mc-lint.py` as `(id, regex, condition, message)`. The prefix is `MC` for code, `MB` for build files and `MD` for descriptors.
 
-A rule has to be precise. A noisy rule costs every user tokens on every edit, so when in doubt, leave it out. Each new rule needs a test in `tests/run.sh`. A rule that only applies to 26.x also needs a test showing it stays quiet on a 1.21.x project.
+A rule has to be precise. A noisy rule costs every user tokens on every edit, so when in doubt, leave it out. Each new rule needs a test in `tests/run.sh`. A rule that only applies to some Minecraft versions also needs a test showing it stays quiet on the others: a 26.x rule on a 1.21.x project, a modern-Paper rule on a 1.12.2 project.
 
 ## Docs
 

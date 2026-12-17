@@ -2,28 +2,32 @@
 
 [![Validate plugin](https://github.com/SnepCnep/claudecraft/actions/workflows/validate.yml/badge.svg)](https://github.com/SnepCnep/claudecraft/actions/workflows/validate.yml)
 
-A Claude plugin for people who write Minecraft plugins and mods. It gives Claude working knowledge of Paper, Spigot, Folia, Velocity, Fabric, NeoForge, Forge, Minestom and Sponge, for Minecraft 1.21.x and for the new 26.x versions. It also comes with a linter that catches the mistakes AI models make most often in Minecraft code.
+A Claude plugin for people who write Minecraft plugins and mods. It gives Claude working knowledge of Paper, Spigot, Folia, Velocity, Fabric, NeoForge, Forge, Minestom and Sponge, from Minecraft 1.12 up to the new 26.x versions. It also comes with a linter that catches the mistakes AI models make most often in Minecraft code.
 
 Full documentation is in [docs/](docs/index.md).
 
 ## Why it exists
 
-Most AI models learned Minecraft from 1.x code. Ask one for a 26.x project and you get `R0.1-SNAPSHOT` versions, a Java 21 toolchain, Yarn names, `modImplementation` and `javax.inject`. None of that compiles on 26.x. ClaudeCraft teaches Claude both eras and checks the code Claude writes.
+Most AI models learned Minecraft from 1.x code. Ask one for a 26.x project and you get `R0.1-SNAPSHOT` versions, a Java 21 toolchain, Yarn names, `modImplementation` and `javax.inject`. None of that compiles on 26.x. The opposite happens on old servers: ask for a 1.12.2 plugin and you get records, Adventure components and `PersistentDataContainer`, which a Java 8 server from 2017 has never heard of. ClaudeCraft teaches Claude which rules belong to which Minecraft version and checks the code Claude writes.
 
 It is also meant to be cheap to use. Wherever a small script can do the work, the script runs first and Claude only reads what the script points at.
 
 ## Supported platforms
 
-| Platform | 1.21.x | 26.x |
-|---|:-:|:-:|
-| Paper, Spigot, Bukkit, Purpur | yes | yes |
-| Folia | yes | yes |
-| Velocity 3 and 4, BungeeCord (end of life) | yes | yes |
-| Fabric, Quilt | yes | yes, with the new non-remapping Loom |
-| NeoForge, Forge, multi-loader | yes | yes |
-| Minestom | yes | yes |
-| Sponge | yes | no |
-| Skript to Java | yes | yes |
+| Platform | 1.12 to 1.20.4 | 1.20.5 to 1.21.x | 26.x |
+|---|:-:|:-:|:-:|
+| Paper, Spigot, Bukkit, Purpur | yes | yes | yes |
+| Folia | from 1.19.4 | yes | yes |
+| Velocity, BungeeCord (end of life) | yes | yes | yes |
+| Fabric | from 1.14 | yes | yes, with the new non-remapping Loom |
+| Quilt | from 1.18 | yes | yes |
+| Forge | yes, including 1.12.2 | yes | yes |
+| NeoForge | from 1.20.1 | yes | yes |
+| Minestom | no | yes | yes |
+| Sponge | yes | yes | no |
+| Skript to Java | yes | yes | yes |
+
+The newest versions get the most depth. For 1.12 to 1.20.4 Claude knows the Java version per Minecraft version, which API exists since when, the 1.13 Flattening, and how to support a range of versions in one plugin. See [docs/legacy-versions.md](docs/legacy-versions.md).
 
 ## Install
 
@@ -42,7 +46,7 @@ Download `claudecraft.plugin` from [Releases](https://github.com/SnepCnep/claude
 
 - Python 3.8 or newer for the scripts and the lint hook. No extra packages. Without Python the skills still work and the hook stays quiet.
 - On Windows the lint hook runs through Git Bash, which comes with [Git for Windows](https://git-scm.com/download/win).
-- A JDK that matches your Minecraft version when you want Claude to build: 25 for 26.x, 21 for 1.20.5 to 1.21.11.
+- A JDK that matches your Minecraft version when you want Claude to build: 25 for 26.x, 21 for 1.20.5 to 1.21.11, 17 for 1.18 to 1.20.4, 8 for 1.12 to 1.16.5.
 
 ## What you can ask
 
@@ -67,7 +71,7 @@ You don't need to remember skill names. Say what you want and Claude picks the s
 | `mc-testing` | JUnit, MockBukkit, GameTests, Minestom tests, CI | "Write tests for my home command" |
 | `mc-docs` | README, command and permission tables, config reference and store pages, taken from the real code | "Write my Modrinth description" |
 | `mc-port` | Spigot to Paper, Paper to Folia, BungeeCord to Velocity, Forge to NeoForge, Bukkit to Fabric, Skript to Java | "Make my plugin Folia compatible" |
-| `mc-versioning` | Version bumps, changelogs, Modrinth and Hangar releases, update checkers, and the 1.21 to 26.x porting guide | "Port my plugin to 26.2" |
+| `mc-versioning` | Version bumps, changelogs, Modrinth and Hangar releases, update checkers, updating to a newer Minecraft version (1.12 to 1.13+, 1.21 to 26.x) | "Port my plugin to 26.2" |
 | `mc-release-check` | One check before you publish: build, lint, tests, an independent review and a security audit | "Is this ready to release?" |
 | `mc-platforms` | The platform and version knowledge the other skills rely on | "Which Java version do I need?" |
 
@@ -90,7 +94,7 @@ The three agents that judge your code (reviewer, security auditor, performance a
 
 These work in Claude Code without you asking.
 
-- **Lint hook.** After Claude writes or edits a Java or Kotlin file, a build file or a plugin descriptor in a Minecraft project, `mc-lint` checks that file against 33 rules. It catches things like a wrong-era build setup, the Bukkit scheduler in a Folia plugin, swallowed exceptions, SQL built by string concatenation, maps keyed by `Player`, menus identified by their title and Yarn names on 26.x. When there is nothing to report you won't notice it. Turn it off with the plugin option `auto_lint` or with `CLAUDECRAFT_LINT=off`.
+- **Lint hook.** After Claude writes or edits a Java or Kotlin file, a build file or a plugin descriptor in a Minecraft project, `mc-lint` checks that file against 40 rules. It catches things like a build setup or an API from the wrong Minecraft version, the Bukkit scheduler in a Folia plugin, swallowed exceptions, SQL built by string concatenation, maps keyed by `Player`, menus identified by their title and Yarn names on 26.x. When there is nothing to report you won't notice it. Turn it off with the plugin option `auto_lint` or with `CLAUDECRAFT_LINT=off`.
 - **Dev-server monitor.** While a dev server runs, only the error lines from `run/logs/latest.log` reach Claude.
 - **`mc-terse` output style.** Short answers, fix first. Pick it in `/config` if you want it.
 

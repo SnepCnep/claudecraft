@@ -6,7 +6,7 @@ The examples use `python3`. On Windows that is usually `python` or `py -3`.
 
 ## mc-lint.py
 
-Fast checks for common Minecraft plugin and mod mistakes. It reads your build files to learn the platform and the Minecraft era, so 26.x-only rules do not fire on 1.21 projects.
+Fast checks for common Minecraft plugin and mod mistakes. It reads your build files to learn the platform, the Minecraft version and the Java target. That way 26.x-only rules do not fire on 1.21 projects, and a 1.12.2 plugin is not told to replace `ChatColor`.
 
 ```bash
 python3 scripts/mc-lint.py                 # lint the current project

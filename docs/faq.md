@@ -7,7 +7,7 @@ No. Describe what you want. The names help when you want to be exact, for exampl
 Yes. The skills recognise Dutch requests and Claude answers in your language. Code, identifiers and the plugin's own instructions stay in English.
 
 **Which Minecraft versions are covered?**
-1.21.x and 26.x in depth, with Java guidance back to 1.17. Claude looks up exact library versions online before writing them into a build file. If it cannot, it writes `TODO_VERSION` and tells you.
+Everything from 1.12 up to 26.x. The newest versions (1.21.x and 26.x) get the most depth. For older versions, see [Legacy versions](legacy-versions.md). Claude looks up exact library versions online before writing them into a build file. If it cannot, it writes `TODO_VERSION` and tells you.
 
 **Claude wrote a wrong or outdated API. What now?**
 Tell Claude, and it will check against the current API. Then please open an issue with the "Outdated API info" template, so the reference files get fixed for everyone.
