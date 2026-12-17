@@ -1,0 +1,58 @@
+{
+  "name": "claudecraft",
+  "version": "0.4.0",
+  "description": "Helps Claude write, review and release Minecraft plugins, mods and datapacks for Paper, Spigot, Folia, Velocity, Fabric, NeoForge, Forge, Minestom and Sponge. Knows both Minecraft 1.21.x and 26.x, and lints the code it writes.",
+  "author": {
+    "name": "SnepCnep",
+    "url": "https://github.com/SnepCnep"
+  },
+  "homepage": "https://github.com/SnepCnep/claudecraft",
+  "repository": "https://github.com/SnepCnep/claudecraft",
+  "license": "MIT",
+  "keywords": [
+    "anti-slop",
+    "bungeecord",
+    "code-review",
+    "database",
+    "datapack",
+    "fabric",
+    "folia",
+    "forge",
+    "gui",
+    "java",
+    "java-25",
+    "lint",
+    "minecraft",
+    "minecraft-26",
+    "minestom",
+    "neoforge",
+    "paper",
+    "plugin-development",
+    "resource-pack",
+    "security",
+    "spigot",
+    "sponge",
+    "token-efficient",
+    "velocity"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "displayName": "ClaudeCraft",
+  "userConfig": {
+    "auto_lint": {
+      "type": "boolean",
+      "title": "Automatic mc-lint",
+      "description": "Check Minecraft files with mc-lint right after Claude edits them. You only see it when it finds something.",
+      "default": true
+    }
+  },
+  "experimental": {
+    "monitors": [
+      {
+        "name": "dev-server-errors",
+        "command": "tail -n 0 -F run/logs/latest.log 2>/dev/null | grep --line-buffered -E \"ERROR|SEVERE|Exception|Caused by|Can't keep up|has stopped responding\"",
+        "description": "Errors from the local dev server log (run/logs/latest.log)",
+        "when": "on-skill-invoke:mc-build"
+      }
+    ]
+  }
+}

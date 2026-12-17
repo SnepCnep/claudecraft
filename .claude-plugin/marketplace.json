@@ -1,0 +1,27 @@
+{
+  "name": "claudecraft",
+  "owner": {
+    "name": "SnepCnep",
+    "url": "https://github.com/SnepCnep"
+  },
+  "metadata": {
+    "description": "A Claude plugin for Minecraft plugin and mod developers."
+  },
+  "plugins": [
+    {
+      "name": "claudecraft",
+      "source": "./",
+      "description": "Helps Claude write, review and release Minecraft plugins, mods and datapacks. Knows both Minecraft 1.21.x and 26.x, and lints the code it writes.",
+      "version": "0.4.0",
+      "category": "development",
+      "keywords": [
+        "minecraft",
+        "java",
+        "paper",
+        "fabric",
+        "velocity",
+        "minestom"
+      ]
+    }
+  ]
+}

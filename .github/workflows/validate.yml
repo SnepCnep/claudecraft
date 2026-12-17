@@ -1,0 +1,36 @@
+name: Validate plugin
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Validate plugin and marketplace
+        run: |
+          claude plugin validate .
+          claude plugin validate .claude-plugin/plugin.json
+      - name: Check versions match
+        run: |
+          a=$(jq -r .version .claude-plugin/plugin.json)
+          b=$(jq -r '.plugins[0].version' .claude-plugin/marketplace.json)
+          [ "$a" = "$b" ] || { echo "plugin.json ($a) and marketplace.json ($b) versions differ"; exit 1; }
+          grep -q "## \[$a\]" CHANGELOG.md || { echo "CHANGELOG.md has no entry for $a"; exit 1; }
+
+  scripts:
+    name: Script tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.x' }
+      - name: Script and hook self-tests
+        shell: bash
+        run: bash tests/run.sh

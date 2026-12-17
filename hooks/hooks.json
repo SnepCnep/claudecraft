@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "for p in python3 python py; do \"$p\" -c 'import sys; sys.exit(sys.version_info < (3, 8))' >/dev/null 2>&1 && exec \"$p\" \"${CLAUDE_PLUGIN_ROOT}/scripts/mc-lint.py\" --hook; done; exit 0",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+name: Bug report
+description: A ClaudeCraft skill gave wrong advice or broke something
+labels: [bug]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill or agent
+      options: [mc-platforms, mc-init, mc-new-project, mc-build, mc-commands, mc-config, mc-database, mc-gui, mc-datapack, mc-integrations, mc-code-review, mc-deslop, mc-security, mc-performance, mc-debug, mc-testing, mc-docs, mc-port, mc-versioning, mc-release-check, an agent, mc-lint script or hook, trim-log or gen-docs script, dev-server monitor, mc-terse output style, other]
+    validations: { required: true }
+  - type: input
+    id: platform
+    attributes:
+      label: Minecraft platform and version
+      placeholder: Paper 1.21.4 / Fabric 1.21.1 / Velocity 3.4 ...
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What you asked Claude (prompt) and relevant output
+      render: text

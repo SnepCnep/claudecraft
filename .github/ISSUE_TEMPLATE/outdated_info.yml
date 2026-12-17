@@ -1,0 +1,15 @@
+name: Outdated API info
+description: A platform API, version, repository URL or build setup changed
+labels: [outdated]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: File and section
+      placeholder: skills/mc-platforms/references/platforms.md → Velocity
+    validations: { required: true }
+  - type: textarea
+    id: correct
+    attributes:
+      label: What is correct now (with a link to official docs)
+    validations: { required: true }

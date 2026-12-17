@@ -1,0 +1,13 @@
+name: Feature or platform request
+description: Suggest a new skill, platform, integration or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should ClaudeCraft be able to do?
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful / example situation
