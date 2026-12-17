@@ -6,12 +6,13 @@ Verify endpoints against the current API docs before shipping; APIs change.
 
 | Source | Endpoint (GET) | Latest version field |
 |---|---|---|
-| Modrinth | `https://api.modrinth.com/v2/project/{id-or-slug}/version?loaders=["paper"]&game_versions=["26.2"]` | first element `.version_number` (list is newest first; filter `version_type == "release"`) |
+| Modrinth | `https://api.modrinth.com/v2/project/{id-or-slug}/version?loaders=["paper"]&game_versions=["<mc>"]&include_changelog=false` | first element `.version_number` (list is newest first; filter `version_type == "release"`) |
 | Hangar | `https://hangar.papermc.io/api/v1/projects/{slug}/latestrelease` | plain-text response body |
 | SpigotMC | `https://api.spigotmc.org/legacy/update.php?resource={resourceId}` | plain-text response body |
+| SpigotMC via Spiget | `https://api.spiget.org/v2/resources/{resourceId}/versions/latest` | `.name` |
 | GitHub | `https://api.github.com/repos/{owner}/{repo}/releases/latest` | `.tag_name` (strip leading `v`) |
 
-Modrinth requires a descriptive User-Agent (`owner/project/version (contact)`). GitHub unauthenticated limit is 60 requests/hour per IP, which is fine for startup checks only.
+Modrinth requires a descriptive User-Agent (`owner/project/version (contact)`); generic library agents get blocked. Its limit is 300 requests per minute per IP. The `[`, `]` and `"` in the query must be URL-encoded (`loaders=%5B%22paper%22%5D`), or `URI.create` throws. Send a User-Agent to the SpigotMC endpoints too; they sit behind bot protection. GitHub unauthenticated limit is 60 requests/hour per IP, which is fine for startup checks only.
 
 ## Platform-neutral core (Java 11+ HttpClient)
 

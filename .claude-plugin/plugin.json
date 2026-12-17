@@ -1,6 +1,6 @@
 {
   "name": "claudecraft",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Helps Claude write, review and release Minecraft plugins, mods and datapacks for Paper, Spigot, Folia, Velocity, Fabric, NeoForge, Forge, Minestom and Sponge. Knows Minecraft 1.12 up to 26.x, and lints the code it writes.",
   "author": {
     "name": "SnepCnep",

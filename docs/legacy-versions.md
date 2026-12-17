@@ -32,14 +32,15 @@ A plugin for several versions compiles for the lowest Java in its range. Java 8 
 | `PersistentDataContainer`, custom model data | 1.14 |
 | Hex colours | 1.16 |
 | Adventure components built into Paper | Paper 1.16.5 |
+| MiniMessage built into Paper | Paper 1.18.2 |
 | `io.papermc.paper` as the group id of `paper-api` (before: `com.destroystokyo.paper`) | 1.17 |
 | `paper-plugin.yml` | Paper 1.19.3 |
 | Folia | 1.19.4 |
 | Item data components | 1.20.5 |
 | Paper's Brigadier command API | Paper 1.20.6 |
-| Paper Dialogs | Paper 1.21.6 |
+| Paper Dialogs | Paper 1.21.7 |
 
-On an older target the "old" way is the right way: `ChatColor`, commands in `plugin.yml`, `BukkitRunnable`. ClaudeCraft does not flag those there.
+Below the version where the replacement exists, the "old" way is the right way: `ChatColor`, commands in `plugin.yml`, the Metadata API. ClaudeCraft does not flag those there.
 
 The full table, with what to use instead, is in [`legacy.md`](https://github.com/SnepCnep/claudecraft/blob/main/skills/mc-platforms/references/legacy.md).
 
@@ -65,7 +66,7 @@ Ask "Update my plugin from 1.12 to 1.13+" and Claude goes through the materials,
 
 ## Forge 1.12.2
 
-Forge 1.12.2 is still used for modpacks. It has little in common with modern Forge: other names, another loader, another build setup. Claude knows the 1.12.2 structure, but looks up the current build tooling before it generates a project, because the original tooling no longer runs on current Gradle. Moving a 1.12.2 mod to 1.16+ or to NeoForge is a rewrite, and Claude will say so.
+Forge 1.12.2 is still used for modpacks. It has little in common with modern Forge: other names, another loader, another build setup. Claude knows the 1.12.2 structure, but looks up the current build tooling before it generates a project: the original ForgeGradle is unsupported, and today's projects use community tooling such as RetroFuturaGradle, or the Cleanroom loader. Moving a 1.12.2 mod to 1.16+ or to NeoForge is a rewrite, and Claude will say so.
 
 ## Limits
 

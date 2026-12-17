@@ -23,7 +23,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:<mc>.build.+")   // e.g. 26.2.build.+ ; 1.21.x: "<mc>-R0.1-SNAPSHOT"
+    compileOnly("io.papermc.paper:paper-api:<mc>.build.+")   // full MC version, e.g. 26.3.build.+ or 26.1.2.build.+ ; 1.21.x: "<mc>-R0.1-SNAPSHOT"
+    // build.+ takes alpha builds when a version has no stable build yet: check the channel, or pin <mc>.build.<N>-stable
 }
 
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(25)) }   // 1.20.5–1.21.11: 21
@@ -108,7 +109,7 @@ version = "0.1.0"
 repositories {
     mavenCentral()
     maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
-    maven("https://oss.sonatype.org/content/repositories/snapshots/")   // bungeecord-chat, needed by old spigot-api
+    maven("https://repo.papermc.io/repository/maven-public/")   // also serves old spigot-api and its bungeecord-chat snapshot
 }
 
 dependencies {
@@ -161,7 +162,7 @@ Generate `BuildConstants` from a template source set (`blossom` plugin or a `gen
 
 ## BungeeCord
 
-`bungee.yml` with `name`, `main`, `version: ${version}`, `author`; main extends `Plugin`; dependency `net.md-5:bungeecord-api:VERSION` (repo `https://oss.sonatype.org/content/repositories/snapshots`). Suggest Velocity for new networks.
+`bungee.yml` with `name`, `main`, `version: ${version}`, `author`; main extends `Plugin`; dependency `net.md-5:bungeecord-api:VERSION` (releases are on Maven Central; snapshots moved to `https://central.sonatype.com/repository/maven-snapshots/`, the old `oss.sonatype.org` URL is gone). Suggest Velocity for new networks.
 
 ## Fabric
 
@@ -180,17 +181,17 @@ loom { splitEnvironmentSourceSets(); mods { create("<modid>") { sourceSet(source
 // distributable: the plain `jar` output (there is no remapJar)
 ```
 
-**≤1.21.11 (legacy):** plugin `fabric-loom`, `mappings(loom.officialMojangMappings())`, `modImplementation(...)`, distribute `remapJar`.
+**≤1.21.11 (legacy):** plugin `net.fabricmc.fabric-loom-remap` (older alias: `fabric-loom`), `mappings(loom.officialMojangMappings())`, `modImplementation(...)`, distribute `remapJar`.
 
 `fabric.mod.json`: `schemaVersion: 1`, `id`, `version: "${version}"`, `entrypoints.main`, `entrypoints.client`, `mixins`, `depends` (`fabricloader`, `minecraft`, `java`, `fabric-api`; not `fabric`).
 
 ## NeoForge
 
-Start from the NeoForge MDK (ModDevGradle) for the exact MC version. Since 26.1, NeoForge versions have four parts, e.g. `26.1.0.10-beta`. Key pieces: `plugins { id("net.neoforged.moddev") version "VERSION" }`, `neoForge { version = "VERSION"; runs { client(); server() } }`, `@Mod(MODID)` main class with `DeferredRegister`, `neoforge.mods.toml` template.
+Start from the NeoForge MDK (ModDevGradle) for the exact MC version. 26.x needs Java 25. Since 26.1, NeoForge versions have four parts, e.g. `26.1.0.10-beta`. Key pieces: `plugins { id("net.neoforged.moddev") version "VERSION" }`, `neoForge { version = "VERSION"; runs { client(); server() } }`, `@Mod(MODID)` main class with `DeferredRegister`, `neoforge.mods.toml` template.
 
 ## Forge
 
-Start from the Forge MDK for the target version (ForgeGradle). `@Mod`, `mods.toml`, `DeferredRegister`.
+Start from the Forge MDK for the target version (ForgeGradle; ForgeGradle 7 and Java 25 from 26.1). Versions read `<mc>-<forge>`. `@Mod`, `mods.toml`, `DeferredRegister`. For 1.12.2 see `mc-platforms/references/legacy.md`.
 
 ## Minestom
 
@@ -198,7 +199,7 @@ Start from the Forge MDK for the target version (ForgeGradle). `@Mod`, `mods.tom
 plugins { java; application; id("com.gradleup.shadow") version "VERSION" }
 repositories { mavenCentral() }
 dependencies { implementation("net.minestom:minestom:VERSION") }
-java { toolchain.languageVersion.set(JavaLanguageVersion.of(25)) } // version format <date>-<mc>, e.g. 2026.10.07-26.2
+java { toolchain.languageVersion.set(JavaLanguageVersion.of(25)) } // version format <yyyy.MM.dd><letter?>-<mc>, e.g. 2026.12.05a-26.2
 application { mainClass.set("<group>.Main") }
 ```
 ```java
@@ -219,7 +220,7 @@ Verify `init` / auth signature against the current Minestom release.
 
 ## Sponge
 
-SpongeGradle `org.spongepowered.gradle.plugin`, `sponge { apiVersion(...); plugin("<id>") { ... } }`, main class `@Plugin("<id>")` with `@Listener` on `ConstructPluginEvent`.
+SpongeGradle `org.spongepowered.gradle.plugin`, `sponge { apiVersion(...); plugin("<id>") { ... } }` (the API version follows the Minecraft version: 7 for 1.12.2, 8 for 1.16.5, look up newer ones), main class `@Plugin("<id>")` with `@Listener` on `ConstructPluginEvent`.
 
 ---
 
@@ -232,11 +233,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '25' }   # 21 for 1.20.5–1.21.11
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/checkout@v7          # action majors move: check the current ones
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: '25' }   # 21 for 1.20.5–1.21.11, 17 or 8 for legacy targets
+      - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: jar, path: build/libs/*.jar }
 ```

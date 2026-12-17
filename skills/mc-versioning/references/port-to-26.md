@@ -4,23 +4,24 @@ The biggest discontinuity in Minecraft tooling in years. Work through the sectio
 
 ## All platforms
 1. Install JDK 25. Set the toolchain to 25 and the CI `java-version: '25'`.
-2. Update Gradle (9.x) and the build plugins: shadow, run-paper, Loom, ModDevGradle.
+2. Update Gradle (9.1 or newer for JDK 25; Fabric Loom wants 9.4+) and the build plugins: shadow, run-paper, Loom, ModDevGradle.
 3. Remove every version check that assumes a leading `1.`. Prefer feature detection.
 4. Replace Adventure 4-only APIs. See `mc-platforms/references/platforms.md` → 26.x era.
 5. Re-test anything with world folders, world time and packets. Packet indexes and the time packet changed.
 6. Bump your plugin's MAJOR version if config, data or API compatibility changes. Otherwise bump MINOR, and state "26.x only" or the supported range clearly on Modrinth/Hangar.
 
 ## Paper / Folia / Purpur
-- [ ] `paper-api:<mc>-R0.1-SNAPSHOT` → `paper-api:26.x.build.+` (or a pinned `26.x.build.N-stable`).
+- [ ] `paper-api:<mc>-R0.1-SNAPSHOT` → `paper-api:<mc>.build.+` (or a pinned `<mc>.build.N-stable`). `<mc>` is the full version including the patch (`26.1.2`), and `build.+` takes alpha builds when no stable build exists yet.
 - [ ] `api-version: '26.x'` in plugin.yml / paper-plugin.yml.
 - [ ] Remove `reobfJar` / reobf configuration. Ship the plain jar. Paper's plugin remapper is gone.
 - [ ] Any NMS/reflection code: rebuild with paperweight-userdev (`paperDevBundle("26.x.build.+")`) using Mojang names. Spigot or obfuscated names fail at runtime.
-- [ ] Renamed constants: `CHAIN` → `IRON_CHAIN`, `EntityType.POTION` → `SPLASH_POTION`/`LINGERING_POTION`, `HIDE_TOOLTIP` → `TOOLTIP_DISPLAY`, `RegistryFreezeEvent` → `RegistryComposeEvent`, GameRule constants → `GameRules`. Paper's load-time rewriter patches many of these in old jars based on `api-version`, but fix the source anyway.
+- [ ] Renamed constants: `CHAIN` → `IRON_CHAIN`, `EntityType.POTION` → `SPLASH_POTION`/`LINGERING_POTION`, `HIDE_TOOLTIP` → `TOOLTIP_DISPLAY`, `RegistryFreezeEvent` → `RegistryComposeEvent`, GameRule constants → `GameRules`. Most of these already changed between 1.21.5 and 1.21.11. Paper's load-time rewriter patches many of them in old jars based on `api-version`, but fix the source anyway.
 - [ ] Deprecations worth fixing now: Metadata API → PDC, `PlayerLoginEvent` → `PlayerConnectionValidateLoginEvent`, integer CustomModelData → the component.
 - [ ] json-simple is no longer provided. Use Gson.
 - [ ] World paths: `World#getWorldFolder()`. Worlds may have no clock, so handle `getTime() == 0` and do not call `setFullTime` there.
 - [ ] Check third-party API versions: ProtocolLib (`net.dmulloy2`), Multiverse-Core 5, WorldEdit 7.4.4+, DiscordSRV, PlaceholderAPI.
-- [ ] MockBukkit → `mockbukkit-v26.x`.
+- [ ] MockBukkit → `mockbukkit-v26.x` (check that one exists for the target; it trails Paper).
+- [ ] Read the Paper release posts (`papermc.io/news`) for every version you cross: 26.2 and 26.3 each changed and deprecated API.
 - [ ] Decide on Spigot support. Paper hard-forked at 1.21.4, so supporting both means testing both.
 
 ## Velocity

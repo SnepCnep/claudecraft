@@ -1,6 +1,6 @@
 # Lint rules
 
-`mc-lint` has 40 rules. This page is generated from `python3 scripts/mc-lint.py --list-rules`.
+`mc-lint` has 40 rules. This page is generated from `mc-lint.py --list-rules` with `python3 tests/gen-lint-docs.py`.
 
 Many rules only apply to certain platforms or Minecraft versions. The script works that out from your build files: which platform, which Minecraft version you compile against, and which Java version the build targets. A 1.12.2 plugin is not told to stop using `ChatColor`, and a 26.x plugin is not told that records are too new.
 
@@ -29,7 +29,7 @@ Many rules only apply to certain platforms or Minecraft versions. The script wor
 | `MC019` | catch-all returning null hides failures; catch specific exceptions and log |
 | `MC020` | Java 9+ feature in a project that compiles for Java 8 (Minecraft 1.12 to 1.16.5): no records, var, List.of/Map.of or text blocks |
 | `MC021` | PersistentDataContainer exists from 1.14; this project compiles against an older API |
-| `MC022` | Adventure is not built into Spigot or into Paper below 1.16.5; use ChatColor, or add and shade adventure-platform-bukkit |
+| `MC022` | Adventure is not built into Spigot or into Paper below 1.16.5; use ChatColor (adventure-platform-bukkit can be shaded but is unmaintained) |
 | `MC023` | BlockData exists from 1.13 (the Flattening); this project compiles against an older API |
 
 `MC020` is for Java sources only.
@@ -40,7 +40,7 @@ Many rules only apply to certain platforms or Minecraft versions. The script wor
 |---|---|
 | `MB001` | 26.x Paper uses '26.x.build.N-stable' (or '26.x.build.+'); -R0.1-SNAPSHOT is gone |
 | `MB002` | 26.x requires Java 25 (or add disableAutoTargetJvm() if deliberately targeting 21) |
-| `MB003` | 26.x Fabric uses plugin id 'net.fabricmc.fabric-loom' (non-remapping) |
+| `MB003` | 26.x Fabric uses plugin id 'net.fabricmc.fabric-loom' (non-remapping); the remapping Loom is for 1.21.11 and older |
 | `MB004` | 26.x is unobfuscated: remove the mappings line |
 | `MB005` | non-remapping Loom: use implementation/compileOnly/runtimeOnly instead of mod* configurations |
 | `MB006` | outdated Shadow plugin id; use com.gradleup.shadow |

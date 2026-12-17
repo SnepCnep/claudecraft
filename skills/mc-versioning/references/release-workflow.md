@@ -15,16 +15,16 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: '25' }   # 21 for ≤1.21.11
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew build
       - name: Extract changelog section
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           awk -v v="$VERSION" '/^## \[/{p = index($0, "[" v "]") > 0; next} p' CHANGELOG.md > RELEASE_NOTES.md
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           body_path: RELEASE_NOTES.md
           files: build/libs/*.jar
@@ -32,9 +32,9 @@ jobs:
 
 ## Publishing to Modrinth / CurseForge / GitHub in one step
 
-`Kir-Antipov/mc-publish` action:
+`Kira-NT/mc-publish` action (the repo was renamed from `Kir-Antipov/mc-publish`):
 ```yaml
-      - uses: Kir-Antipov/mc-publish@v3.3
+      - uses: Kira-NT/mc-publish@v3
         with:
           modrinth-id: <project-id>
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
@@ -42,7 +42,7 @@ jobs:
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           files: build/libs/!(*-@(dev|sources|javadoc)).jar
           loaders: paper purpur folia            # or fabric / neoforge / velocity
-          game-versions: 26.2
+          game-versions: <mc>                    # the versions you tested, e.g. 26.3
           changelog-file: RELEASE_NOTES.md
 ```
 
@@ -65,7 +65,7 @@ updates:
     directory: /
     schedule: { interval: monthly }
 ```
-Note: bump the Minecraft/Paper API version manually (it is a porting decision, not a routine update). Since 26.x Paper uses `26.x.build.N-stable` versions, which Dependabot can track within one MC version if you pin a build.
+Note: bump the Minecraft/Paper API version manually (it is a porting decision, not a routine update). Since 26.x Paper uses `<mc>.build.N-stable` versions, which Dependabot can track within one MC version if you pin a build.
 
 ## Version from git tag (optional)
 

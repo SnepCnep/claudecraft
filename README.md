@@ -22,9 +22,9 @@ It is also meant to be cheap to use. Wherever a small script can do the work, th
 | Fabric | from 1.14 | yes | yes, with the new non-remapping Loom |
 | Quilt | from 1.18 | yes | yes |
 | Forge | yes, including 1.12.2 | yes | yes |
-| NeoForge | from 1.20.1 | yes | yes |
+| NeoForge | from 1.20.2 | yes | yes |
 | Minestom | no | yes | yes |
-| Sponge | yes | yes | no |
+| Sponge | yes | yes | check Sponge's downloads |
 | Skript to Java | yes | yes | yes |
 
 The newest versions get the most depth. For 1.12 to 1.20.4 Claude knows the Java version per Minecraft version, which API exists since when, the 1.13 Flattening, and how to support a range of versions in one plugin. See [docs/legacy-versions.md](docs/legacy-versions.md).

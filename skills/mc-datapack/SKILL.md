@@ -12,7 +12,7 @@ Data formats change in almost every Minecraft release. **Look up the exact forma
 ## 1. Basics
 
 - Layout: `pack.mcmeta` + `data/<namespace>/…` (datapack) or `assets/<namespace>/…` (resource pack). Use the plugin's own lowercase namespace, never `minecraft`, unless overriding vanilla on purpose.
-- `pack.mcmeta`: the pack format number is version-specific, and its declaration changed over time (`pack_format`, later `supported_formats`, later `min_format`/`max_format`). Look up the current scheme and number.
+- `pack.mcmeta`: the pack format number is version-specific, and its declaration changed over time (`pack_format`, later `supported_formats`; since 1.21.9 `min_format`/`max_format` with major.minor numbers). Data pack and resource pack numbers differ. Look up the current scheme and number on the Minecraft Wiki "Pack format" page.
 - Folder names became singular in 1.21 (`function`, `recipe`, `loot_table`, `advancement`, `tags/item`). Older versions use plurals. Match the target version.
 - Datapacks exist from 1.13. On 1.12 there are only advancements, functions, loot tables and recipes inside the world's `data` folder, in older formats.
 - Reference vanilla files: extract them from the server jar or use the official generated-data reports to copy the exact current shape.
@@ -28,7 +28,7 @@ Data formats change in almost every Minecraft release. **Look up the exact forma
 
 ## 3. Shipping a datapack inside a plugin or mod
 
-- **Paper**: a `paper-plugin.yml` plugin can register a bundled datapack in its bootstrapper (`LifecycleEvents.DATAPACK_DISCOVERY`). Registry-backed content (enchantments, and others the API exposes) can also be created in code at bootstrap. Check the current Paper docs for what is supported.
+- **Paper**: a `paper-plugin.yml` plugin can register a bundled datapack in its bootstrapper (`LifecycleEvents.DATAPACK_DISCOVERY`, only inside `PluginBootstrap#bootstrap`, with `registrar().discoverPack(uri, "provided")`). Registry changes use `RegistryEvents.<REGISTRY>.compose()` style handlers in the bootstrapper too; the registry API is still experimental, so take the exact calls from the Paper docs. Registry-backed content (enchantments, and others the API exposes) can also be created in code at bootstrap. Check the current Paper docs for what is supported.
 - **Fabric / NeoForge**: mods are datapacks and resource packs already. Put files under `src/main/resources/data/<modid>/` and `assets/<modid>/`. Prefer data generation (`fabric-data-generation-api`, NeoForge `GatherDataEvent`) over hand-written JSON for many files.
 - **Bukkit recipes from code** (`Bukkit.addRecipe` with a `NamespacedKey`) are fine for a few dynamic recipes; remove them on disable.
 

@@ -14,13 +14,13 @@ Load `mc-platforms` first. Exploit details are in `mc-security/references/exploi
 | Need | Use |
 |---|---|
 | Pick from items, shops, settings | Inventory GUI (chest, 9–54 slots) |
-| Yes/no, forms, text and number input | Paper **Dialog API** on 1.21.6+/26.x (`Dialog.create`, `Audience#showDialog`, `PlayerCustomClickEvent`). Fallback: anvil or sign input |
+| Yes/no, forms, text and number input | Paper **Dialog API** on 1.21.7+/26.x (`Dialog.create`, `Audience#showDialog`, `PlayerCustomClickEvent`). Fallback: anvil or sign input |
 | Bedrock players (Geyser) | Floodgate forms. Inventory GUIs are awkward on Bedrock |
 | Live status | Boss bar, action bar, sidebar scoreboard |
 | Fabric/NeoForge server-side | `SimpleMenuProvider` + `ChestMenu`, or a server-side GUI library |
 | Minestom | `Inventory` + `InventoryPreClickEvent` |
 
-Before hand-rolling a large menu system, mention mature libraries (verify they support the target version): InventoryFramework, Triumph GUI, InvUI. Small menus need no library.
+Before hand-rolling a large menu system, mention mature libraries (verify they support the target version): InventoryFramework, InvUI, Triumph GUI (check that the one you pick has a recent release for the target version). Small menus need no library.
 
 ## 2. Inventory GUI architecture (Bukkit/Paper)
 

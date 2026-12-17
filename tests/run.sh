@@ -64,6 +64,9 @@ out="$(cd "$T/fab" && lint .)"
 expect "fabric26: new loom id"  MB003 "$out"
 expect "fabric26: no mappings"  MB004 "$out"
 expect "fabric26: no mod* cfg"  MB005 "$out"
+sed -i.bak "s/'fabric-loom'/'net.fabricmc.fabric-loom-remap'/" "$T/fab/build.gradle"
+out="$(cd "$T/fab" && lint .)"
+expect "fabric26: remap loom id" MB003 "$out"
 
 # --- Legacy Spigot 1.12.2 (Java 8): legacy code is fine there, modern code is the mistake
 mkdir -p "$T/old/src/main/java/x" "$T/old/src/main/resources"
@@ -200,11 +203,7 @@ expect "docs: update keeps text"  'keep' "$out"
 reject "docs: update drops old"   '^old$' "$out"
 
 # --- the docs stay in step with the code
-rules="$(lint --list-rules)"; missing=""
-for id in $(awk '{print $1}' <<<"$rules"); do grep -q "\`$id\`" "$ROOT/docs/lint-rules.md" || missing="$missing $id"; done
-[ -z "$missing" ] && ok "docs: lint-rules.md lists every rule" || bad "docs: lint-rules.md misses$missing"
-n=$(wc -l <<<"$rules" | tr -d ' ')
-grep -q "has $n rules" "$ROOT/docs/lint-rules.md" && ok "docs: rule count ($n)" || bad "docs: lint-rules.md should say $n rules"
+if "$PY" -I "$ROOT/tests/gen-lint-docs.py" --check 2>/dev/null; then ok "docs: lint-rules.md matches mc-lint"; else bad "docs: lint-rules.md is out of date (run tests/gen-lint-docs.py)"; fi
 missing=""
 for d in "$ROOT"/skills/*/; do s="$(basename "$d")"; grep -q "\`$s\`" "$ROOT/docs/skills.md" && grep -q "\`$s\`" "$ROOT/README.md" || missing="$missing $s"; done
 [ -z "$missing" ] && ok "docs: every skill is in README and docs/skills.md" || bad "docs: skill missing from README or docs/skills.md:$missing"

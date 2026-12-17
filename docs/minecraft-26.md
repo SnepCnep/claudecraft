@@ -11,14 +11,18 @@ The table below is a summary. For your exact version, check the official announc
 | Version numbers | `1.21.4` | Year-based: `26.1`, `26.1.2`, `26.2` |
 | Java | 21 | 25 |
 | Game code | Obfuscated, needs mappings | Not obfuscated, Mojang names |
-| Paper dependency | `paper-api:1.21.4-R0.1-SNAPSHOT` | `paper-api:26.2.build.<N>-stable` or the range `26.2.build.+` |
+| Paper dependency | `paper-api:1.21.4-R0.1-SNAPSHOT` | `paper-api:26.3.build.<N>-stable` or the range `26.3.build.+`, with the full version including a patch (`26.1.2.build.+`) |
 | Paper internals (NMS) | Reobfuscation for Spigot | No remapping; ship the plain jar |
 | Text library | Adventure 4 | Adventure 5 on Paper 26.2+ and Velocity 4 |
 | Velocity | 3.x, Java 17 | 4.x, Java 25, Guice 7 (`com.google.inject.Inject`) |
-| Fabric Loom | `fabric-loom`, `mappings`, `modImplementation`, `remapJar` | `net.fabricmc.fabric-loom`, no `mappings`, `implementation`, `jar` |
+| Fabric Loom | `net.fabricmc.fabric-loom-remap` (or the older `fabric-loom`), `mappings`, `modImplementation`, `remapJar` | `net.fabricmc.fabric-loom`, no `mappings`, `implementation`, `jar` |
 | Fabric names | Yarn or Mojang | Mojang only |
 | NeoForge versions | `21.x.y` | Four parts, such as `26.1.0.10-beta` |
-| Minestom versions | Date-based | `<date>-<mc>`, such as `2026.10.07-26.2` |
+| Minestom versions | Date-based | `<date>-<mc>`, such as `2026.12.05a-26.2` |
+
+A new Minecraft version starts on Paper with alpha builds only. A range such as `26.4.1.build.+` then gives you an alpha build, so for a release it is safer to pin a `-stable` build.
+
+The examples on this page use 26.2 and 26.3. Newer 26.x versions exist; Claude looks up the current one.
 
 ## Typical mistakes ClaudeCraft catches
 

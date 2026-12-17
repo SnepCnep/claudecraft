@@ -81,7 +81,7 @@ The reverse mistake: the project supports old versions and the AI wrote current 
 - `io.papermc.paper:paper-api:1.16.5-R0.1-SNAPSHOT` → `com.destroystokyo.paper` (the group changed at 1.17).
 - Java toolchain 17 or 21 for a 1.12 plugin → 8.
 - `api-version` added to a plugin compiled against 1.12 → remove it, or move to the 1.13 API and fix the materials.
-- "Modernising" `ChatColor`, `BukkitRunnable` or `plugin.yml` commands on a legacy target is a regression, not a cleanup.
+- "Modernising" `ChatColor` or `plugin.yml` commands on a target that does not have the replacement yet is a regression, not a cleanup.
 
 ## 8. Mock-only tests
 ```java

@@ -31,7 +31,7 @@ A rule has to be precise. A noisy rule costs every user tokens on every edit, so
 
 ## Docs
 
-`docs/skills.md` mirrors the skill descriptions and `docs/lint-rules.md` mirrors `mc-lint.py --list-rules`. Update them when you add a skill or a rule. The tests fail when a rule or a skill is missing from the docs.
+`docs/lint-rules.md` is generated: run `python3 tests/gen-lint-docs.py` after you add or change a rule. `docs/skills.md` mirrors the skill descriptions and is updated by hand. The tests fail when the lint page is out of date or a skill is missing from the docs.
 
 ## Releasing
 
